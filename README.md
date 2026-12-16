@@ -24,3 +24,25 @@ Avanza-project-test/
 └── extension/
     ├── manifest.json        # Chrome Extension Manifest V3
     └── content.js           # DOM-avläsning av innehav/order & UI-injektion
+```
+---
+## 📖 Så här använder du verktyget i vardagen
+
+1. **Starta bakgrundsservern:** Se till att Python-servern körs lokalt (`uvicorn main:app --reload` i `backend/`-mappen).
+2. **Synka dina innehav:** Besök **Min ekonomi → Innehav** på Avanza. Tillägget läser automatiskt av dina aktier och fonder och sparar dem lokalt i Chrome (`chrome.storage.local`).
+3. **Simulera ett köp:** Öppna valfri aktie på Avanza och skriv in ett belopp i **Belopp i SEK**.
+   * **Grön banner:** Köpet håller sig inom dina gränser för enskilt bolag och sektor.
+   * **Gul banner:** Ökad koncentration eller fondöverlappning att vara uppmärksam på.
+   * **Röd banner:** Hög koncentrationsrisk (t.ex. hög totalvikt, hög sektorexponering eller hög volatilitet).
+
+---
+
+## ⚙️ Anpassa riskgränser och fonder
+
+Du kan enkelt ändra dina personliga gränsvärden och lägga till fler fonder i `backend/main.py`:
+
+* **Ändra maxgränser för aktie och sektor:** Justera standardvärdena i `UserProfile`:
+  ```python
+  class UserProfile(BaseModel):
+      max_single_stock_pct: float = 10.0  # Max % i ett enskilt bolag (inkl. fonder)
+      max_sector_pct: float = 35.0        # Max % i en enskild sektor
