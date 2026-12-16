@@ -1,0 +1,31 @@
+#avanza-copilot-box {
+  background-color: #161b22;
+  color: #f0f6fc;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+}
+
+#avanza-copilot-box .copilot-header {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fbbf24;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#avanza-copilot-box ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+#avanza-copilot-box li {
+  margin-bottom: 4px;
+}

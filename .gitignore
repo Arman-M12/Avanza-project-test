@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Xcode & iOS build-artefakter (skapas i Fas 2)
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Python (inför kommande backend)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Hemligheter, API-nycklar & lokal portföljdata
+.env
+*.csv
+portfolio*.json
